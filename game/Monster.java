@@ -1,6 +1,10 @@
 package game;
 
+import java.util.Random;
+
 public class Monster extends Enemy {
+    private final Random rand = new Random();
+
     public Monster(String name, int health, int attackPower, int threatLevel, AttackStrategy strategy) {
         super(name, health, attackPower, threatLevel, strategy);
     }
@@ -11,5 +15,9 @@ public class Monster extends Enemy {
         System.out.println(getName() + " menyerang " + target.getName() +
                 " dengan strategi " + strategy.name() + ": " + damage + " dmg");
         target.takeDamage(damage);
+    }
+
+    private static void targetDamage(Character t, int dmg) {
+        t.performTurn(t); 
     }
 }
