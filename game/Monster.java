@@ -17,6 +17,10 @@ public class Monster extends Enemy {
         target.takeDamage(damage);
     }
 
+    private void performDamage(Character target, int damage) {
+        targetDamage(target, damage);
+    }
+
     private static void targetDamage(Character t, int dmg) {
         t.performTurn(t); 
     }
